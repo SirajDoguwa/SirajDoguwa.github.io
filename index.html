@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surajo Muhammad, Ph.D.</title>
+<meta name="claude:search" content="A personal academic and professional portfolio website for a wireless communications researcher, with a role selector that tailors the summary for universities, research labs or telecom operators. Visitors can search and filter a full publication list by year, type and topic, read an experience timeline and research and teaching statements, and copy contact details. Deep ink and ice-blue design with an illustrated antenna-to-rectifier hero, similar to an academic homepage or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#041a23);--card:light-dark(#fff,#082a38);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#3d5a66,#9fbcc7);--line:light-dark(#bcdbe6,#174152);--deep:#06222e;--ice:#dff1f7;--hot:#ff2e7e;--hotink:light-dark(#d1135f,#ff5c98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
+h3{font-size:19px}
+a{color:inherit}
+p{margin:0 0 12px}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:68ch;margin-bottom:28px}
+.bio{margin-bottom:clamp(36px,5vw,64px);padding-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.bio p{font-size:clamp(17px,1.5vw,19px);line-height:1.65;max-width:70ch;margin:0}
+.bio .biolinks{margin-top:12px}
+.biolinks a{font-weight:600;text-decoration-thickness:2px;text-decoration-color:var(--hot);text-underline-offset:4px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--ice);border-bottom:1px solid #123b4b}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+nav b{font-family:"Space Grotesk";font-weight:600;white-space:nowrap;flex:none}
+nav .scroll{display:flex;gap:4px;margin-left:auto;min-width:0}
+nav .scroll a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:#b9d9e4;white-space:nowrap}
+nav .scroll a:hover{background:#0e3848;color:#fff}
+
+/* hero */
+.hero{background:var(--deep);color:var(--ice)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,64px);margin:6px 0 14px}
+.hero .role{font-size:clamp(17px,1.6vw,20px);color:#b9d9e4;max-width:44ch}
+.open{display:inline-block;margin:18px 0 6px;padding:7px 14px;border-radius:99px;background:var(--hot);color:#fff;font-weight:600;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #2c6378;background:transparent;color:inherit;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--ice);color:var(--deep);border-color:var(--ice)}
+.stlinks{margin-top:14px;font-size:15px;color:#9fc3d0}
+.stlinks a{color:var(--ice);font-weight:600;text-underline-offset:3px;display:inline-block;padding:8px 2px}
+.stlinks a:hover{color:var(--hot)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.art{position:relative}
+.art svg{width:100%;height:auto;display:block}
+.photo{position:absolute;right:4%;top:4%;width:34%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--ice);box-shadow:0 14px 40px #0009}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#174152;border-top:1px solid #174152}
+.figs div{background:var(--deep);color:var(--ice);padding:20px 16px}
+.figs b{display:block;font:600 clamp(28px,3vw,40px)/1 "Space Grotesk",sans-serif}
+.figs b em{font-style:normal;color:var(--hot)}
+.figs span{font-size:14px;color:#9fc3d0}
+
+/* lens */
+.lens{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px}
+.lens button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.lens button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px)}
+.pitch .sum{font-size:clamp(18px,1.7vw,21px);line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin-bottom:8px}
+.card p{font-size:15px;color:var(--soft);margin:0}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+
+/* expertise */
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.exp .card{border-top:6px solid var(--deep)}
+:root[data-theme=dark] .exp .card{border-top-color:#2c6378}
+.exp ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tags span{padding:5px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.agh{font-size:clamp(22px,2.4vw,30px);margin:44px 0 16px}
+.agcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.agc{position:relative;background:var(--deep);color:var(--ice);border:1px solid #174152;border-radius:16px;padding:24px 22px 22px}
+.agc h3{font-size:21px;margin:10px 0 10px;color:#fff}
+.agc p{font-size:15px;color:#c4dfe8;margin:0 0 10px}
+.agc .out{margin:0;padding-top:10px;border-top:1px solid #174152}
+.agc .out b{color:var(--hot)}
+.agn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--hot);color:#fff;font:600 18px "Space Grotesk",sans-serif}
+
+/* timeline */
+.alt{background:var(--card)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl>li{position:relative;padding:0 0 30px 26px}
+.tl>li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.tl>li.now::before{background:var(--hot);border-color:var(--hot)}
+.tl .when{font-size:14px;color:var(--soft)}
+.tl h3{margin:2px 0 2px}
+.tl .org{font-weight:500;margin-bottom:8px}
+.tl ul{margin:0;padding-left:18px}
+.tl ul li{margin-bottom:4px}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:6px}
+.proj div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.proj b{display:block;font-family:"Space Grotesk";margin-bottom:4px}
+.proj span{font-size:15px;color:var(--soft)}
+
+/* publications */
+.pubtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:end;margin-bottom:26px}
+.bars{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;align-items:end;height:170px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--soft)}
+.bars i{display:block;background:var(--ink);border-radius:4px 4px 0 0}
+.bars i.c{background:var(--hot);border-radius:0}
+.bars i.c:first-child{border-radius:4px 4px 0 0}
+.bars small{display:block;margin-top:4px}
+.bars em{font-style:normal;font-weight:600;color:var(--ink)}
+.key{display:flex;gap:16px;font-size:14px;color:var(--soft);margin-top:10px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--ink)}
+.key span.c::before{background:var(--hot)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.filters input,.filters select{min-height:44px;font:16px Inter,sans-serif;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.filters input{flex:1 1 240px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:15px;color:var(--soft);margin-bottom:10px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px}
+#list .id{font:600 15px "Space Grotesk",sans-serif;color:var(--soft)}
+#list .t{font-weight:600;line-height:1.4}
+#list .a{font-size:14px;color:var(--soft);margin:3px 0}
+#list .v{font-size:15px}
+#list .b{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;margin-left:6px;border:1px solid var(--line)}
+#list .b.q1{background:var(--hot);color:#fff;border-color:var(--hot)}
+#list .b.st{border-color:var(--hotink);color:var(--hotink)}
+#list a{color:var(--hotink);font-weight:600;margin-left:6px}
+.more{margin-top:14px}
+
+/* split sections */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.fund{display:grid;gap:14px}
+.fund .amt{font:600 34px/1 "Space Grotesk",sans-serif;color:var(--hotink);margin-bottom:6px}
+.list2{list-style:none;margin:0;padding:0}
+.list2 li{padding:12px 0;border-bottom:1px solid var(--line)}
+.list2 b{display:block}
+.list2 span{font-size:15px;color:var(--soft)}
+.lang{display:grid;gap:10px;margin-top:8px}
+.lang div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.lang i{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.lang i::after{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}
+.h3gap{margin:30px 0 8px}
+
+/* statements */
+.deepband{background:var(--deep);color:var(--ice)}
+.deepband .lede{color:#9fc3d0}
+.sttabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sttabs button{min-height:46px;padding:0 22px;border-radius:99px;border:1.5px solid #2c6378;background:transparent;color:var(--ice);font:600 16px Inter,sans-serif;cursor:pointer}
+.sttabs button[aria-selected=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.st article{background:#0a2e3d;border:1px solid #174152;border-radius:16px;padding:clamp(20px,3.5vw,44px)}
+.st article>p,.st article>.agenda{max-width:78ch}
+.st article[hidden]{display:none}
+.st .sth{font-size:clamp(22px,2.2vw,28px);margin-bottom:12px}
+.st h4{font:600 17px "Space Grotesk",sans-serif;color:var(--hot);margin:20px 0 6px}
+.st p{color:#d3e9f0;margin-bottom:10px}
+.agenda{margin:0 0 12px;padding-left:20px;color:#d3e9f0}
+.agenda li{margin-bottom:8px}
+.agenda b{color:#fff}
+.tags.dark span{background:#0e3848;border-color:#2c6378;color:var(--ice)}
+
+/* contact */
+.contact{background:var(--deep);color:var(--ice)}
+.contact .two{align-items:start}
+.contact p{color:#b9d9e4}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.links a{display:flex;align-items:center;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid #2c6378;text-decoration:none;font-weight:600}
+.links a:hover{background:#0e3848}
+.mail{font:600 clamp(20px,2.4vw,28px) "Space Grotesk",sans-serif;margin:8px 0 4px;overflow-wrap:anywhere}
+#copied{font-size:14px;color:var(--hot);min-height:20px}
+footer{background:var(--deep);color:#7fa6b5;font-size:14px;border-top:1px solid #174152}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.foot a{color:var(--ice);display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:1100px){nav b{display:none}nav .scroll{margin-left:0}}
+@media(max-width:900px){
+  .hero .wrap,.pitch,.pubtop,.two{grid-template-columns:minmax(0,1fr)}
+  .figs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  nav b{display:none}
+  nav .scroll{margin-left:0}
+}
+@media(max-width:520px){
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bars{gap:3px}
+  .bars small{font-size:11px}
+  #list li{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave{animation:none!important}}
+.wave{animation:pulse 3.2s ease-out infinite;transform-origin:150px 250px;transform-box:view-box}
+.wave:nth-of-type(2){animation-delay:.8s}.wave:nth-of-type(3){animation-delay:1.6s}
+@keyframes pulse{0%{opacity:0;transform:scale(.6)}30%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <b>Surajo Muhammad, Ph.D.</b>
+    <div class="scroll">
+      <a href="#profile">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#research-statement" aria-label="Research statement" title="Research statement">Research</a><a href="#teaching-statement" aria-label="Teaching statement" title="Teaching statement">Teaching</a><a href="#publications">Publications</a><a href="#funding">Funding</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <div class="role">Researcher, TM R&amp;D Malaysia · Cyberjaya</div>
+      <h1>Surajo Muhammad, Ph.D.</h1>
+      <p class="role">RF and antenna engineer working on quantum-secure networks, Wi-Fi sensing, wireless power transfer and the backend systems that run telecom networks.</p>
+      <span class="open">Open to academic (Lecturer, Postdoc), R&amp;D and telecom roles worldwide</span>
+      <div class="cta">
+        <a class="btn main" href="#contact">Contact me</a>
+        <a class="btn" href="#publications">See 58 publications</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=mGNtKqEAAAAJ&amp;hl=en">Google Scholar</a>
+      </div>
+      <p class="stlinks">Read my <a href="#research-statement">research statement&nbsp;→</a> <span aria-hidden="true">·</span> <a href="#teaching-statement">teaching statement&nbsp;→</a></p>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 600 470" role="img" aria-label="Illustration of a rectenna: an antenna receives radio waves, a rectifier converts them, and DC power reaches a sensor">
+        <defs>
+          <linearGradient id="sub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6f5c"/><stop offset="1" stop-color="#0f4a3d"/></linearGradient>
+          <linearGradient id="cu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2c38b"/><stop offset="1" stop-color="#c98a4b"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="#7fd3ec" stroke-width="3">
+          <path class="wave" d="M110 190a85 85 0 0 1 0 120"/>
+          <path class="wave" d="M80 150a140 140 0 0 1 0 200"/>
+          <path class="wave" d="M50 110a200 200 0 0 1 0 280"/>
+        </g>
+        <ellipse cx="300" cy="420" rx="250" ry="22" fill="#000" opacity=".28"/>
+        <path d="M130 300 L360 250 L470 330 L240 385 Z" fill="url(#sub)"/>
+        <path d="M240 385 L470 330 L470 346 L240 401 Z" fill="#0a3329"/>
+        <path d="M130 300 L240 385 L240 401 L130 316 Z" fill="#134f41"/>
+        <path d="M175 300 L265 281 L305 312 L216 332 Z" fill="url(#cu)"/>
+        <path d="M262 318 L365 296" stroke="#e7b07a" stroke-width="7" stroke-linecap="round"/>
+        <path d="M358 290 L392 283 L402 296 L368 304 Z" fill="#14181a"/>
+        <path d="M368 304 L402 296 L402 302 L368 310 Z" fill="#000"/>
+        <path d="M395 299 L440 290" stroke="#e7b07a" stroke-width="6" stroke-linecap="round"/>
+        <rect x="430" y="250" width="70" height="52" rx="10" fill="#dff1f7"/>
+        <rect x="440" y="260" width="50" height="22" rx="4" fill="#06222e"/>
+        <text x="465" y="276" fill="#ff2e7e" font-family="Space Grotesk,sans-serif" font-size="15" text-anchor="middle">DC</text>
+        <g font-family="Inter,sans-serif" font-size="15" fill="#dff1f7">
+          <text x="150" y="268">Antenna</text>
+          <text x="322" y="352">Rectifier</text>
+          <text x="420" y="326">IoT / implant load</text>
+          <text x="20" y="96">RF energy</text>
+        </g>
+      </svg>
+      <img class="photo" src="surajo.png" alt="Portrait of Surajo Muhammad">
+    </div>
+  </div>
+</header>
+
+<section class="figs" aria-label="Key figures">
+  <div><b>58</b><span>publications</span></div>
+  <div><b>32</b><span>journal papers, <em id="q1n"></em> in Q1</span></div>
+  <div><b>26</b><span>conference papers</span></div>
+  <div><b>14</b><span>h-index, Google Scholar</span></div>
+  <div><b>626</b><span>citations, Google Scholar</span></div>
+  <div><b><em>$55.2K</em></b><span>research funding (USD)</span></div>
+</section>
+
+<section id="profile" class="band">
+  <div class="wrap">
+    <div class="bio">
+      <h2>About me</h2>
+      <p>I am a wireless communications engineer and researcher at TM R&amp;D, Telekom Malaysia's research and development arm, where I work on quantum-secure networks, Wi-Fi sensing and the backend systems behind operator networks. I hold a Ph.D. in Engineering from Multimedia University, Malaysia, where my research on multiband RF energy harvesting won a silver medal in 2021. I also hold an M.Eng. from Universiti Teknologi Malaysia and a B.Eng. from Bayero University Kano. Before joining TM R&amp;D, I lectured for six years at Ahmadu Bello University, Nigeria, and was a postdoctoral fellow at MMU's Centre for Wireless Technology. I have published 32 journal and 26 conference papers, and I now co-supervise a Ph.D. student working on wireless power for medical implants.</p>
+      <p class="biolinks">Read my <a href="#research-statement">research statement</a> and <a href="#teaching-statement">teaching statement</a>.</p>
+    </div>
+    <h2>What I bring to your team</h2>
+    <p class="lede">Choose who you are hiring for. The summary and highlights change to match. You can also share a direct link to each view.</p>
+    <div class="lens" role="group" aria-label="Hiring for">
+      <button id="l-academia" data-l="academia">University</button>
+      <button id="l-research-lab" data-l="research-lab">Research lab</button>
+      <button id="l-telecom" data-l="telecom">Telecom operator</button>
+    </div>
+    <div class="pitch">
+      <p class="sum" id="sum"></p>
+      <div class="cards" id="hl"></div>
+    </div>
+    <div id="lensag" class="lensag" hidden></div>
+    <p class="note">Scientific impact as of 20 Dec 2026: h-index 12 (Scopus), 10 (Web of Science), 14 (Google Scholar); citations 431, 257 and 626.</p>
+  </div>
+</section>
+
+<section id="expertise" class="band alt">
+  <div class="wrap">
+    <h2>Five areas, one wireless stack</h2>
+    <p class="lede">My work runs from the RF front end (antennas and rectifiers) up to network security and software (post-quantum cryptography, sensing platforms and APIs).</p>
+    <div class="exp" id="exp"></div>
+    <div class="tags" id="tools"></div>
+    <template id="agtpl">
+      <div class="agc"><span class="agn">1</span><h3>Quantum-safe national networks</h3><p>An open testbed for post-quantum migration in operator and enterprise networks (IPsec, TLS, 5G core interfaces), combining post-quantum cryptography with QKD where fibre allows.</p><p class="out"><b>Outcome:</b> migration guidance operators and regulators can use, and graduates with rare quantum-safe skills.</p></div>
+      <div class="agc"><span class="agn">2</span><h3>Sensing-enabled 6G</h3><p>Wi-Fi and cellular sensing (ISAC) combined with reconfigurable intelligent surfaces and machine-learning radio maps, for presence detection, localisation and coverage planning.</p><p class="out"><b>Outcome:</b> low-cost sensing for buildings, campuses and smart cities, using networks that already exist.</p></div>
+      <div class="agc"><span class="agn">3</span><h3>Battery-free and implantable devices</h3><p>Multisource RF energy harvesting and safe wireless power for implants and wearables, built on my rectifier and antenna work and carried through to measured prototypes.</p><p class="out"><b>Outcome:</b> longer-lasting medical and IoT devices with less battery waste.</p></div>
+    </template>
+    <p class="biolinks" style="margin-top:24px">How I plan to build on these areas in research and in the classroom: read my <a href="#research-statement">research statement</a> and <a href="#teaching-statement">teaching statement</a>.</p>
+  </div>
+</section>
+
+<section id="experience" class="band">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lede">Industry R&amp;D, a postdoc and six years of university lecturing, with ICT operations experience before that.</p>
+    <ol class="tl" id="tl"></ol>
+    <p class="biolinks" style="margin-top:24px">What I learned in these roles shapes my <a href="#research-statement">research statement</a> and <a href="#teaching-statement">teaching statement</a>.</p>
+  </div>
+</section>
+
+<section id="statements" class="band deepband">
+  <div class="wrap">
+    <h2>Research and teaching statements</h2>
+    <p class="lede">Where my research is going over the next five years, and how I teach and supervise. Two&#8209;page PDF versions of both statements are available on request: <a href="mailto:smdgw2002@gmail.com?subject=Request%3A%20research%20and%20teaching%20statements" style="color:#fff;font-weight:600">email me</a>.</p>
+    <div class="sttabs" role="tablist" aria-label="Statements">
+      <button id="tab-research" role="tab" aria-selected="true" aria-controls="research-statement" data-p="research-statement">Research statement</button>
+      <button id="tab-teaching" role="tab" aria-selected="false" aria-controls="teaching-statement" data-p="teaching-statement" tabindex="-1">Teaching statement</button>
+    </div>
+    <div class="st">
+      <article id="research-statement" role="tabpanel" aria-labelledby="tab-research">
+        <h3 class="sth">Research statement</h3>
+        <p>My research covers the wireless system from the RF front end to network security: the antennas and rectifiers that capture energy and signals, the radio channel as a sensor, and the cryptography that will keep networks secure once quantum computers arrive. I aim for technology that works outside the lab, with results that are measured, reproducible and useful to operators, hospitals and industry. To date I have published 32 journal papers (10 in Q1 journals, 15 as first author) and 26 conference papers, and attracted USD 55,200 in competitive funding.</p>
+        <h4>Past work: multiband energy harvesting (Ph.D., 2019–2022)</h4>
+        <p>Ambient RF energy harvesting could extend the life of IoT devices and cut battery costs, but practical harvesters suffer from low efficiency at low input power, narrow bandwidth, circuit complexity and sensitivity to load and power level. My thesis tackled each of these: efficient rectifiers at 0.9 and 1.8 GHz, dual-port multiband rectennas that reduce complexity, and broadband rectifiers that use a resistance compression network to stay efficient across a wide range of input power. Funded by Telekom Malaysia (USD 22,700), this work was published in <i>IEEE Access</i>, <i>AEU</i>, <i>Electronics</i> and <i>Computers, Materials &amp; Continua</i>, and won a silver medal at MMU in 2021. I also led a review of RF harvesting systems, their trends, challenges and trade-offs (<i>Electronics</i>, 2022).</p>
+        <h4>Past work: wireless power for implants and wearables (2023–present)</h4>
+        <p>Implants need power and data through tissue from a device that must be tiny and safe. I have developed ultra-compact and wideband implant rectifiers, high-isolation self-diplexing antennas that carry power and telemetry through one structure, and wearable and implantable antennas, tested in tissue models and minced meat. With my Ph.D. student and international co-authors, this work appeared in <i>Scientific Reports</i> (2023, 2025, 2026), the <i>IEEE Journal of Radio Frequency Identification</i> and the <i>IEEE Internet of Things Journal</i> (2026).</p>
+        <h4>Earlier work</h4>
+        <p>At Ahmadu Bello University I designed 5G millimetre-wave and dual-band antennas, studied positioning by multilateration, FDOA and ADS-B, and was a member of a Nigerian Communications Commission project (USD 32,500) on low-loss plastic optical fibre for telecom links.</p>
+        <h4>Current work at TM R&amp;D: quantum-secure networks</h4>
+        <p>I helped build the roadmap for quantum-secure networking and quantum key distribution. With colleagues I assessed the measured optical power-loss budget of a proposed cross-border QKD fibre route between Malaysia and Singapore, the first check of whether QKD over that route is technically feasible. I also helped build reproducible testbeds for hybrid ML-KEM-768 IKEv2 IPsec in strongSwan and for capturing hybrid post-quantum TLS 1.3 traffic passively, and contributed to Q-CBOM, a platform that discovers cryptographic assets and assesses post-quantum readiness.</p>
+        <h4>Current work at TM R&amp;D: wireless sensing and 6G</h4>
+        <p>I developed an open Wi-Fi ISAC simulation framework for bistatic, CSI-based human sensing. It estimates range, Doppler and angle of arrival, and in controlled single-target experiments reached a 100% motion-detection rate with no false alarms above 0 dB SNR, with each full processing cycle taking under 5 ms on an ordinary CPU. I also built FLEX, a ten-node ESP32 platform that streams RSSI and CSI in real time for indoor radio mapping, and contributed to a pattern manager for reconfigurable intelligent surfaces. This work produced seven papers, presented or accepted in 2026–2027 at IEEE APACE, IEEE SCOReD, ICETEC, QNO and IEEE ISCAIE.</p>
+        <h4>Five-year agenda</h4>
+        <p>Three themes: quantum-safe national networks, sensing-enabled 6G, and battery-free and implantable devices (<a href="#profile" style="color:var(--hot)">see the agenda cards</a>). The three themes share students, equipment and partners, so a small group can make progress on all of them while building one coherent profile.</p>
+        <h4>Funding, partnerships and students</h4>
+        <p>I will seek funding from national research programmes, from industry partners, particularly telecom operators, network vendors and healthcare technology firms, and through international collaboration with co-authors in my existing network. My background at Telekom Malaysia means I can frame proposals around problems operators will pay to solve. I will build a group of Ph.D., master's and undergraduate researchers who publish in leading journals and leave with skills industry needs.</p>
+        <h4>Collaboration</h4>
+        <p>I welcome collaboration with university groups, research centres and industry teams working on quantum-safe networks, wireless sensing and 6G, or wireless power for medical and IoT devices, including joint proposals, co-supervision of students and shared testbeds.</p>
+      </article>
+      <article id="teaching-statement" role="tabpanel" aria-labelledby="tab-teaching" hidden>
+        <h3 class="sth">Teaching statement</h3>
+        <p>I see learning as a continuous, collaborative process. My aims are to encourage active participation, to generate excitement for learning, and to lay a solid foundation for later courses, research and careers.</p>
+        <h4>Design, simulate, build, measure</h4>
+        <p>Engineering is learnt by doing. In antennas, microwave and RF courses, students design a component, simulate it in CST, HFSS or ADS, fabricate it, measure it in the lab, and then explain why the measurement differs from the prediction. MATLAB and Python run through every course.</p>
+        <h4>Industry in the classroom</h4>
+        <p>From my work at Telekom Malaysia I bring in short case studies on 5G and satellite connectivity, network analytics, real-time monitoring APIs and the move to post-quantum cryptography, so students see why the theory matters.</p>
+        <h4>Experience</h4>
+        <p>Six years as Lecturer I at Ahmadu Bello University, giving lectures, tutorials, seminars and labs, and supervising postgraduate and final-year projects. Seminars, labs and supervision as a postdoc at MMU. Since 2025, co-supervision of a Ph.D. student whose work has appeared in <i>Scientific Reports</i> and IEEE journals.</p>
+        <h4>Assessment and feedback</h4>
+        <p>I favour assessment that combines short in-class problems, laboratory reports and a design project with a demonstration, so that understanding is assessed as well as recall. I give early, specific feedback on lab work so students can improve before the final assessment.</p>
+        <h4>Supervision</h4>
+        <p>A clear problem, a realistic plan with milestones, regular meetings, and reproducible, publishable results. My aim is for each research student to graduate as an author of peer-reviewed work and an independent engineer.</p>
+        <h4>Research that feeds my teaching</h4>
+        <p>My five-year research agenda (<a href="#profile" style="color:var(--hot)">see the agenda cards</a>) gives students a route from the classroom into research: each theme becomes final-year and postgraduate projects, laboratory exercises and an elective course.</p>
+        <h4>Teaching in a diverse classroom</h4>
+        <p>I have studied, taught and worked in Nigeria and Malaysia, with students and colleagues from many countries. I adapt pace and examples to the class, encourage quieter students to contribute, and make expectations and grading criteria clear from the first week.</p>
+        <h4>Courses I can teach</h4>
+        <div class="tags dark"><span>Electromagnetic fields and waves</span><span>Antennas and propagation</span><span>Microwave and RF engineering</span><span>Communication systems</span><span>Wireless and mobile communications</span><span>Electronic circuits</span><span>Computer networks</span><span>Programming for engineers</span><span>RF energy harvesting and WPT</span><span>Wireless sensing and ISAC</span><span>Quantum-safe networks</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="publications" class="band alt">
+  <div class="wrap">
+    <div class="pubtop">
+      <div>
+        <h2>Publications</h2>
+        <p class="lede" style="margin:0">32 journal and 26 conference papers in Scientific Reports, IEEE Access, the IEEE Internet of Things Journal, AEU and others. Search, or filter by topic.</p>
+      </div>
+      <div>
+        <div class="bars" id="bars" aria-label="Publications per year"></div>
+        <div class="key"><span>Journal</span><span class="c">Conference</span></div>
+      </div>
+    </div>
+    <div class="filters">
+      <label class="sr" for="q" hidden>Search publications</label>
+      <input id="q" type="search" placeholder="Search title, venue or co-author" aria-label="Search publications">
+      <select id="ty" aria-label="Type"><option value="">All types</option><option value="J">Journals</option><option value="C">Conferences</option></select>
+      <select id="ft" aria-label="Authorship"><option value="">Any authorship</option><option value="1">First author</option><option value="q1">Q1 journals</option></select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Topic"></div>
+    <div class="count" id="count"></div>
+    <ol id="list"></ol>
+    <div class="more"><a class="btn" style="border-color:var(--line)" href="https://scholar.google.com/citations?user=mGNtKqEAAAAJ&amp;hl=en">Full profile on Google Scholar</a></div>
+    <p class="biolinks" style="margin-top:24px">How these papers fit together, and where the work goes next: read my <a href="#research-statement">research statement</a> and <a href="#teaching-statement">teaching statement</a>.</p>
+  </div>
+</section>
+
+<section id="funding" class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Funded research</h2>
+      <p class="lede">USD 55,200 in competitive funding from a national regulator and a national telecom operator.</p>
+      <div class="fund">
+        <div class="card"><div class="amt">$32,500</div><h3>Plastic optical fibre for Nigerian telecoms</h3><p>Nigerian Communications Commission (NCC) grant, ABU Zaria, 2017–2018. Project team member. Tested polymer materials to cut attenuation and extend links beyond 100 m; built a point-to-point optical link test bench.</p></div>
+        <div class="card"><div class="amt">$22,700</div><h3>Practical energy harvesting for wireless power</h3><p>TM R&amp;D, Telekom Malaysia (MMUE/190001), 2019–2021. Research scholar. Rectennas for low-power RF energy harvesting; a broadband rectifier based on a resistance compression network.</p></div>
+      </div>
+      <p class="biolinks" style="margin-top:20px">How I plan to fund the next five years of work: read my <a href="#research-statement">research statement</a>.</p>
+    </div>
+    <div>
+      <h2>Teaching and service</h2>
+      <ul class="list2">
+        <li><b>Ph.D. co-supervisor, Multimedia University (2025–present)</b><span>Usman Yau: wireless power transfer for biomedical implants. The work has produced papers in Scientific Reports and IEEE journals. <span class="biolinks" style="display:inline"><a href="#research-statement">Read my research statement</a>.</span></span></li>
+        <li><b>Lecturer I, Ahmadu Bello University (2017–2023)</b><span>Lectures, tutorials and labs; supervised postgraduate and final-year projects.</span></li>
+        <li><b>Reviewer</b><span>IEEE Access (2022–present), Telecommunication Systems, Int. J. Circuit Theory and Applications, ISNCC 2023, IJETI, Nigerian Journal of Engineering, NCEC2018.</span></li>
+        <li><b>Teaching approach</b><span>Active, project-based learning: encourage participation, build excitement for learning, and lay a solid foundation for further study. <span class="biolinks" style="display:inline"><a href="#teaching-statement">Read my teaching statement</a>.</span></span></li>
+        <li><b>Memberships</b><span>IEEE Member since 2019 (96442194) · COREN Registered Engineer since 2017 (R. 40,816)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="band alt">
+  <div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      <ul class="list2">
+        <li><b>Ph.D. Engineering, Multimedia University, Malaysia (2019–2022)</b><span>Design of multiband energy harvesting systems for wireless power communications. Supervisor: Dr. Tiang Jun Jiat.</span></li>
+        <li><b>M.Eng. Electronics &amp; Telecommunications, Universiti Teknologi Malaysia (2013–2014)</b><span>Wideband mobile device planar antenna using a coupled-feed technique. CGPA 3.74 / 4.00.</span></li>
+        <li><b>B.Eng. (Hons) Computer Engineering, Bayero University Kano, Nigeria (2004–2010)</b><span>Digital controller for outdoor lighting. CGPA 4.17 / 5.00.</span></li>
+      </ul>
+      <h3 class="h3gap">Awards</h3>
+      <ul class="list2">
+        <li><b>Silver medal, Multimedia University (2021)</b><span>Multiband energy harvesting system for wireless power communications.</span></li>
+        <li><b>Kano State Government Overseas Scholarship (2013)</b><span>Full master's scholarship to UTM.</span></li>
+      </ul>
+      <p class="biolinks" style="margin-top:18px">How my award-winning Ph.D. work led to my current research agenda: read my <a href="#research-statement">research statement</a>.</p>
+    </div>
+    <div>
+      <h2>Recent training</h2>
+      <ul class="list2" id="courses"></ul>
+      <h3 class="h3gap">Languages</h3>
+      <div class="lang" id="lang"></div>
+      <p class="biolinks" style="margin-top:18px">How I bring this training and these languages into a diverse classroom: read my <a href="#teaching-statement">teaching statement</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band contact">
+  <div class="wrap two">
+    <div>
+      <h2>Let's talk</h2>
+      <p>Based in Cyberjaya, Malaysia. Open to relocating anywhere for academic (lecturer and postdoc), R&amp;D and telecom engineering roles.</p>
+      <div class="mail">smdgw2002@gmail.com</div>
+      <div class="cta">
+        <button class="btn main" id="copy" type="button">Copy email</button>
+        <a class="btn" href="mailto:smdgw2002@gmail.com">Write an email</a>
+      </div>
+      <div id="copied" aria-live="polite"></div>
+      <p style="margin-top:8px;font-size:15px">References from MMU, TM R&amp;D and Monash University Malaysia are available on request.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px">Research profiles</h3>
+      <div class="links" id="links"></div>
+      <h3 style="margin:26px 0 14px">Statements</h3>
+      <div class="links">
+        <a href="#research-statement">Research statement →</a>
+        <a href="#teaching-statement">Teaching statement →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:20px"><div class="wrap foot"><span>© 2026 Surajo Muhammad</span><a href="#research-statement">Research statement</a><a href="#teaching-statement">Teaching statement</a><a href="https://www.linkedin.com/in/surajo-muhammad-ph-d-73178776/">LinkedIn</a><a href="https://orcid.org/0000-0001-6202-7872">ORCID 0000-0001-6202-7872</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const lenses={
+  "academia":{sum:"A wireless communications researcher with <b>58 publications</b> (10 in Q1 journals), six years of lecturing at Ahmadu Bello University, a postdoc at MMU's Centre for Wireless Technology, and a Ph.D. student currently co-supervised. My research spans RF energy harvesting, biomedical wireless power and antennas, and now quantum-safe networks.",
+    hl:[["Teaching and supervision","Lecturer I at ABU Zaria (2017–2023). Supervised postgraduate and final-year projects. Co-supervising a Ph.D. at MMU since 2025."],["Publication record","32 journal papers in Scientific Reports, IEEE Access, IEEE IoT Journal, IEEE J-RFID and AEU. h-index 14 on Google Scholar."],["Funding and service","USD 55.2K from NCC and Telekom Malaysia. Reviewer for IEEE Access and other journals. IEEE member, COREN registered engineer."]]},
+  "research-lab":{sum:"An industrial researcher at <b>TM R&amp;D</b>, Malaysia's national telecom R&amp;D centre. I help run its quantum-secure networking programme (QKD, post-quantum migration and cryptographic asset discovery) and build Wi-Fi sensing and RIS platforms. Seven papers from this work were presented or accepted in 2026–2027.",
+    hl:[["Quantum-secure networks","Roadmap for quantum-secure networking and QKD. Cross-border QKD fibre loss budget. Hybrid ML-KEM IPsec and TLS 1.3 testbeds. Q-CBOM post-quantum readiness platform."],["Wi-Fi sensing and 6G","Wi-Fi ISAC simulation framework (range, Doppler, angle). Distributed ESP32 RSSI and CSI measurement platform. Multi-pattern manager for reconfigurable intelligent surfaces."],["Reproducible research","Open, script-driven experiments with evidence at every layer, and documentation written for traceability and continuity across teams."]]},
+  "telecom":{sum:"An engineer who connects RF hardware to operator software. At <b>Telekom Malaysia R&amp;D</b> I build FastAPI alarm services for power monitoring, deep packet inspection analytics for QoS tiers and value-added services, and connectivity studies for rural areas using LEO satellites and fixed wireless access.",
+    hl:[["Network analytics and DPI","Application-aware traffic classification for bandwidth boosts, QoS tiers and parental controls. Analytics pipelines and KPI/KQI dashboards from DPI telemetry."],["Backend for operations","CPAMS alarm APIs in Python/FastAPI that take in bursty alarm events from rectifiers and digital power meters, with fault-tolerant delivery."],["Coverage and RF","Tech4Rural: LEO, FWA and direct-to-device studies, plus PoC deployments. IPCon microwave links for plantations. 5G mm-wave antenna design."]]}
+};
+
+const areas=[
+  ["Quantum-secure networks","Post-quantum migration in real networks.",["QKD link budgets and roadmaps","Hybrid ML-KEM-768 IKEv2 and TLS 1.3","Cryptographic bill of materials (Q-CBOM)"]],
+  ["Wi-Fi sensing and 6G","Using the radio channel as a sensor.",["Bistatic CSI ISAC: range, Doppler, angle","RSSI/CSI radio mapping with ESP32 nodes","Reconfigurable intelligent surfaces"]],
+  ["RF energy harvesting","The focus of my Ph.D. and most of my journal papers.",["Multiband and wideband rectifiers","Resistance compression networks","Dual-port rectennas for IoT"]],
+  ["Biomedical wireless power","Power and telemetry for implants and wearables.",["Implant rectifiers and antennas","Self-diplexing WPT and telemetry antennas","Measured in tissue models"]],
+  ["Networks and backend","Software that runs operator networks.",["Python / FastAPI real-time APIs","DPI analytics, QoE and VAS","LEO, FWA and microwave connectivity"]]
+];
+const tools=["CST Studio","Ansys HFSS","Keysight ADS","MATLAB","Python","FastAPI","PCB design and fabrication","Wireshark","OpenSSL / strongSwan","ESP32","5G mm-wave","Massive MIMO"];
+
+const jobs=[
+  {w:"Dec 2023 – present",t:"Researcher",o:"TM R&D, Telekom Malaysia · Centre for Intelligent Network, Cyberjaya",now:1,
+   p:[["QSNSDC and QNEXUS","Roadmap for quantum-secure networking, QKD and FLEX. Q-CBOM for post-quantum readiness."],["FM-Digital CPAMS and DPM","Real-time FastAPI alarm APIs for power and facility monitoring across sites."],["DPI-SIGPAC","Deep packet inspection for application-aware control, QoE and value-added services."],["WPT for biomedical implants","Rectifiers, self-diplexing and implantable antennas, measured in tissue models."],["Tech4Rural","LEO, FWA and direct-to-device studies, benchmarking and PoC deployments in rural areas."],["IPCon","Microwave links for real-time data in smart plantation farming."]]},
+  {w:"Jun – Oct 2023",t:"Postdoctoral Research Fellow",o:"Centre for Wireless Technology, Multimedia University, Cyberjaya",
+   b:["5G RF energy harvesting for wearable and implantable IoT devices.","Miniaturised rectennas for WPT in biomedical implants; a dual linearly polarised source antenna.","Supervised postgraduate and final-year students; led seminars and labs."]},
+  {w:"Jan 2017 – May 2023",t:"Lecturer I",o:"Dept. of Electronics and Telecommunication Engineering, Ahmadu Bello University, Zaria",
+   b:["Massive MIMO and antenna modules for 5G.","Planned experiments, schedules and budgets; statistical analysis and reports.","Lectures, tutorials and labs; supervised postgraduate and final-year projects."]},
+  {w:"Sep 2015 – Dec 2016",t:"ICT Support Officer I",o:"Kaduna Electric, Zaria",
+   b:["Ran the PPM web server for electricity vending; a multi-user VTC system; ISDN and radio links.","Collected MV-line data with OSMTracker and JOSM, with Columbia University and the World Bank."]},
+  {w:"2010 – 2012",t:"Computer tutor and instructor",o:"NYSC at JSCOE Gumel · Andal Science Academy, Kano",
+   b:["Computer skills training at all levels; designed and built a digital library."]}
+];
+
+const topics={rf:"RF energy harvesting",bio:"Biomedical WPT",ant:"Antennas & microwave",qsn:"Quantum-safe security",sens:"Wi-Fi sensing & 6G",net:"Networks & systems"};
+const D="https://doi.org/";
+/* [type, year, firstAuthor, topic, authors, title, venue, link, badge] */
+const pubs=[
+["J",2026,0,"rf","U. Yau, J. J. Tiang, S. Muhammad, N. K. Mallat, A. D. Usman, I. Yau","Wideband RCN-Based RF Rectifier for Multisource Wireless Energy Harvesting","IEEE Internet of Things Journal, 13(17):38663–38675",D+"10.1109/JIOT.2026.3702731","Q1"],
+["J",2026,0,"ant","U. Yau, J. J. Tiang, S. Muhammad, N. K. Mallat, I. Yau","Wideband Bow-Tie Slot Antenna with Defected Ground Structure for Efficient Radio Frequency Energy Harvesting","Bulletin of Electrical Engineering and Informatics, 15(4):3022–3035",D+"10.11591/eei.v15i4.11329","Q3"],
+["J",2026,0,"bio","A. Smida, J. J. Tiang, M. I. Waly, S. Muhammad","Quad-Element Implantable MIMO Antenna for Wireless Capsule Endoscopy","MDPI Sensors, 26(7):2276",D+"10.3390/s26072276","Q1"],
+["J",2026,0,"ant","U. Yau, J. J. Tiang, S. Muhammad, N. K. Mallat, A. Iqbal","A Wideband Slot Antenna for RF Energy Harvesting","Scientific Reports, 16(1):10448",D+"10.1038/s41598-026-41191-1","Q1"],
+["J",2026,0,"rf","A. M. Abba, T. Karataev, O. Oshiga, S. Muhammad, J. J. Tiang, N. K. Mallat, A. D. Usman","A Wideband Rectifier Design for Internet of Things (IoT) and Wireless Sensor Network Applications","Radioengineering, 35(1):137–146",D+"10.13164/re.2026.0137","Q3"],
+["J",2026,0,"bio","U. Yau, J. J. Tiang, M. K. Azizi, S. Muhammad, K. Smida, N. K. Mallat, A. Iqbal","Ultracompact RF Rectifier Circuit for Implantable Devices","IEEE Journal of Radio Frequency Identification, 10:11–19",D+"10.1109/JRFID.2025.3644960","Q1"],
+["J",2025,0,"bio","U. Yau, J. J. Tiang, M. K. Azizi, S. Muhammad, A. Smida, N. K. Mallat, A. Iqbal","Design of a Wideband RF Rectifier for Enhanced Wireless Power Transfer in Biomedical Implants Supporting White Space WiFi and LTE Bands","Scientific Reports, 15(1):41923",D+"10.1038/s41598-025-25910-8","Q1"],
+["J",2025,0,"bio","U. Musa, A. Smida, M. S. Yahya, M. I. Waly, J. J. Tiang, N. K. Mallat, S. Muhammad, A. Salisu","Machine Learning-Optimized Dual-Band Wearable Antenna for Real-Time Remote Patient Monitoring in Biomedical IoT Systems","Scientific Reports, 15:30943",D+"10.1038/s41598-025-15984-9","Q1"],
+["J",2025,0,"rf","R. N. A. Raja Yunus, I. Adam, M. N. M. Yasin, S. Muhammad, W. Z. A. Wan Muhamad, A. A. A. Ghaleb","A 0.7 GHz and 0.9 GHz Efficient and Compact Dual-Band Rectifier for Ambient Radio Frequency Energy Harvesting","Bulletin of Electrical Engineering and Informatics, 14(2):1054–1062",D+"10.11591/eei.v14i2.8533","Q3"],
+["J",2024,0,"net","J. T. C. Seng, J. J. Tiang, S. Muhammad, Y. C. Lo","Investigation and Enhancement of Radio Frequency Signal Losses of Glassy Window","IEEE Access, 12:141878–141889",D+"10.1109/ACCESS.2024.3469631","Q1"],
+["J",2024,0,"ant","S. Babani, M. N. Hamidon, A. Ismail, H. B. Jaafar, I. H. Hassan, J. J. Tiang, S. Muhammad, I. G. Shitu","Advancing Microstrip Patch Antennas through Prosopis Africana Conductive Ink-based Thick Films for Enhanced Bandwidth in Radar Applications","Progress In Electromagnetics Research B, 105:17–29",D+"10.2528/PIERB23122102","Q3"],
+["J",2023,0,"bio","M. I. Waly, A. Smida, N. A. AlJarallah, R. Ghayoula, A. S. Negm, S. Muhammad, J. J. Tiang, A. Iqbal","Advancement of a High-Efficiency Wearable Antenna Enabling Wireless Body Area Networks","IEEE Access, 11:138325–138335",D+"10.1109/ACCESS.2023.3339559","Q1"],
+["J",2023,0,"rf","S. G. Veloo, J. J. Tiang, S. Muhammad, S. K. Wong","A Hybrid Solar-RF Energy Harvesting System Based on an EM4325-Embedded RFID Tag","Electronics, 12(19):4045",D+"10.3390/electronics12194045","Q2"],
+["J",2023,1,"rf","S. Muhammad, J. J. Tiang, M. Roslee, M. I. Waly, N. K. Mallat, A. Smida, A. Iqbal","Advancing IoT Wireless Sensor Nodes with a Low Profile Multiband RF Rectifier Based on Multi-Stub J-Inverter Network","AEU – Int. J. Electronics and Communications, 171:154869",D+"10.1016/j.aeue.2023.154869","Q2"],
+["J",2023,1,"bio","S. Muhammad, M. I. Waly, N. A. AlJarallah, R. Ghayoula, A. S. Negm, A. Smida, A. Iqbal, J. J. Tiang, M. Roslee","A Multiband SSr Diode RF Rectifier with an Improved Frequency Ratio for Biomedical Wireless Applications","Scientific Reports, 13(1):13246",D+"10.1038/s41598-023-40486-x","Q1"],
+["J",2023,0,"ant","M. A. Halliru, S. A. Babale, S. H. Lawan, S. Muhammad, A. A. Abubakar, J. J. Tiang, M. Roslee, S. M. Yusuf","Yagi-Uda Antenna Design and Modeling for Gain and Bandwidth Optimization for WiFi Applications","Nigerian Journal of Engineering, 30(2):43–50",D+"10.5455/nje.2023.30.02.07",""],
+["J",2023,1,"rf","S. Muhammad, M. I. Waly, N. K. Mallat, N. A. AlJarallah, R. Ghayoula, A. S. Negm, A. Smida, A. Iqbal","Wideband RF Rectifier Circuit for Low-Powered IoT Wireless Sensor Nodes","AEU – Int. J. Electronics and Communications, 170:154787",D+"10.1016/j.aeue.2023.154787","Q2"],
+["J",2023,0,"rf","E. Y. Pay, J. J. Tiang, S. Muhammad, T. C. Chuah","Design of an Efficient Solar Energy Harvesting System for Wireless Power Communication","Int. J. Numerical Modelling: Electronic Networks, Devices and Fields, 36(2):e3054",D+"10.1002/jnm.3054","Q3"],
+["J",2022,1,"ant","S. Muhammad, A. Smida, M. I. Waly, N. K. Mallat, A. Iqbal, S. R. Khan, M. Alibakhshikenari","Design of Wideband Circular-Slot Antenna for Harvesting RF Energy","Int. J. Antennas and Propagation, 2022:5964753",D+"10.1155/2022/5964753","Q3"],
+["J",2022,1,"rf","S. Muhammad, J. J. Tiang, S. K. Wong, J. Nebhen, A. Smida, M. I. Waly, A. Iqbal","Broadband RCN-Based RF-Rectifier with a Large Range of Power for Harvesting Ambient Wireless Energy","AEU – Int. J. Electronics and Communications, 152:154228",D+"10.1016/j.aeue.2022.154228","Q2"],
+["J",2022,1,"rf","S. Muhammad, J. J. Tiang, S. K. Wong, A. H. Rambe, I. Adam, A. Smida, M. I. Waly, A. Iqbal, A. S. Abubakar, M. N. Mohd Yasin","Harvesting Systems for RF Energy: Trends, Challenges, Techniques, and Tradeoffs","Electronics, 11(6):959",D+"10.3390/electronics11060959","Q2"],
+["J",2021,1,"rf","S. Muhammad, J. J. Tiang, S. K. Wong, A. Smida, R. Ghayoula, A. Iqbal","Efficient Quad-Band RF Energy Harvesting Rectifier for Wireless Power Communications","AEU – Int. J. Electronics and Communications, 139:153927",D+"10.1016/j.aeue.2021.153927","Q2"],
+["J",2021,1,"rf","S. Muhammad, J. J. Tiang, S. K. Wong, A. Smida, R. Ghayoula, A. Iqbal","A Dual-Band Ambient Energy Harvesting Rectenna Design for Wireless Power Communications","IEEE Access, 9:99944–99953",D+"10.1109/ACCESS.2021.3096834","Q1"],
+["J",2021,1,"rf","S. Muhammad, J. J. Tiang, S. K. Wong, J. Nebhen, A. Iqbal","Design of a Five-Band Dual-Port Rectenna for RF Energy Harvesting","Computers, Materials & Continua, 69(1):487–501",D+"10.32604/cmc.2021.018292","Q2"],
+["J",2021,1,"rf","S. Muhammad, J. J. Tiang, S. K. Wong, A. Iqbal, A. Smida, M. K. Azizi","A Compact Dual-Port Multi-Band Rectifier Circuit for RF Energy Harvesting","Computers, Materials & Continua, 68(1):167–184",D+"10.32604/cmc.2021.016133","Q2"],
+["J",2020,1,"rf","S. Muhammad, J. J. Tiang, S. K. Wong, A. Iqbal, M. Alibakhshikenari, E. Limiti","Compact Rectifier Circuit Design for Harvesting GSM/900 Ambient Energy","Electronics, 9(10):1614",D+"10.3390/electronics9101614","Q2"],
+["J",2019,1,"net","S. Muhammad, A. S. Yaro","A Model ITTP Architecture over Heterogeneous Network for 5G Application","ATBU J. Science, Technology and Education, 7(4):1–11","https://www.atbuftejoste.com/index.php/joste/article/view/749/pdf_551",""],
+["J",2019,1,"ant","S. Muhammad, A. S. Yaro, I. Ya'u, A. T. Salawudeen","Design of 5G Mobile Millimeter Wave Antenna","ATBU J. Science, Technology and Education, 7(2):178–184","http://www.atbuftejoste.com/index.php/joste/article/view/666/pdf_486",""],
+["J",2019,1,"ant","S. Muhammad, I. Ya'u, A. S. Abubakar, A. S. Yaro","Design of Single Feed Dual-Band Millimeter Wave Antenna for Future 5G Wireless Applications","Science World Journal, 14(1):84–87","https://www.ajol.info/index.php/swj/article/download/208438/196482","WoS"],
+["J",2017,1,"ant","S. Muhammad, A. S. Yaro, I. B. Alhassan","Wide-band 4G Mobile Device Planar Antenna Using Couple Feeding Technique","ATBU J. Science, Technology and Education, 5(4):107–116","https://www.atbuftejoste.com/index.php/joste/article/view/384/pdf_302",""],
+["J",2017,0,"net","A. S. Yaro, S. Muhammad, S. Salisu, M. T. Kabir","Reference Sensor Selection for Improved Instantaneous Velocity Estimation Using FDOA","ATBU J. Science, Technology and Education, 5(4):117–125","http://www.atbuftejoste.com/index.php/joste/article/view/405/pdf_303",""],
+["J",2017,0,"net","A. S. Yaro, A. Abdulaziz, S. Salisu, S. Muhammad, S. A. Eleruja","Time of Arrival 3-D Position Estimation Using Minimum ADS-B Receiver Configuration","Nigerian Journal of Technology, 36(4):1162–1167",D+"10.4314/njt.v36i4.24",""],
+["C",2027,1,"sens","S. Muhammad, H. M. Hizan, M. Z. F. M. Yusoff, A. Abas, M. S. Bahri, I. A. Rahman","A Distributed RSSI and CSI Measurement Platform for Real-Time Indoor Wireless Sensing and Spatial Radio Mapping","17th IEEE Symp. on Computer Applications & Industrial Electronics (ISCAIE 2027), Penang","","Accepted"],
+["C",2026,1,"qsn","S. Muhammad, S. Thiagarajah, Z. Suryady, Y. C. Yeow, Z. B. Ambak, A. P. David, M. S. B. Salleh, Z. B. Hamzah","A Reproducible strongSwan Implementation of Hybrid ML-KEM-768 IKEv2 for Post-Quantum IPsec VPNs","24th IEEE Student Conf. on Research and Development (SCOReD 2026), MMU Cyberjaya","","Accepted"],
+["C",2026,0,"qsn","Z. B. Hamzah, S. Muhammad, C. Y. Yeoh, Z. B. Ambak, A. P. David, M. S. B. Salleh, Z. Suryady, M. B. Amil","A Transparent-Bridge Testbed for Capturing and Characterizing Hybrid Post-Quantum TLS 1.3 Traffic","Int. Conf. on Emerging Technologies in Electronics Communication (ICETEC 2026), UTeM Melaka","","Presented"],
+["C",2026,0,"qsn","A. P. David, S. Muhammad, Z. B. Ambak, Z. Suryady, M. B. Amil, H. H. B. Hamzan, S. Thiagarajah, C. Y. Yeow, M. S. B. Salleh","Optical Power-Loss Budget Assessment for a Cross-Border Quantum Key Distribution Fiber Link","Int. Conf. on Emerging Technologies in Electronics Communication (ICETEC 2026), UTeM Melaka","","Presented"],
+["C",2026,1,"sens","S. Muhammad, S. Thiagarajah, M. H. M. Nor, H. M. Hizan, M. Z. F. M. Yusoff, A. Abas, M. S. Bahri, I. A. Rahman, M. B. Amil","A Flexible Wi-Fi ISAC Simulation Framework for Bistatic CSI-Based Human Sensing: Range-Doppler-Angle Estimation and Motion/Presence Detection","IEEE Asia-Pacific Conf. on Applied Electromagnetics (APACE 2026), Melaka","https://apace2026.apmttemc.org/","Presented"],
+["C",2026,0,"sens","M. H. M. Nor, S. Thiagarajah, A. Abas, S. Muhammad, M. Z. F. M. Yusoff, S. Bahri, H. M. Hizan, M. Y. Alias","Multi-Pattern Manager for Reconfigurable Intelligent Surfaces","IEEE Asia-Pacific Conf. on Applied Electromagnetics (APACE 2026), Melaka","https://apace2026.apmttemc.org/","Presented"],
+["C",2026,1,"qsn","S. Muhammad, Z. Suryady, Z. Ambak, A. P. David, H. H. Hamzan, S. Thiagarajah, C. Y. Yeoh, M. S. Salleh","Q-CBOM: A Cryptographic Asset Discovery and Post-Quantum Readiness Assessment","Int. Conf. on Quantum & Nonlinear Optics (QNO2026), Universiti Malaya","https://sites.google.com/view/qno2026/home","Presented"],
+["C",2026,1,"bio","S. Muhammad, U. Yau, J. J. Tiang","A High-Isolation Self-Diplexing Antenna for WPT and Data Telemetry in Biomedical Implants","ITC-CSCC 2026, Bangkok","","Presented"],
+["C",2026,0,"bio","U. Yau, J. J. Tiang, S. Muhammad","A Miniaturized Self-Diplexing Antenna with High Isolation for WPT and Telemetry","MECON 2026, Cyberjaya","","Presented"],
+["C",2025,0,"bio","U. Yau, J. J. Tiang, S. Muhammad","Design of a Broadband Rectifier for Efficient Wireless Power Transfer in Biomedical Implants","2025 MMU Engineering Conf. (MECON), pp. 1–4",D+"10.1109/MECON67253.2025.11277042",""],
+["C",2025,1,"bio","S. Muhammad, J. J. Tiang, S. Bujang","Design of an Ultra-Compact RF Rectifier for Enhanced Efficiency in Biotelemetry Wireless Power Systems","ECTI-CON 2025, Bangkok, pp. 1–6",D+"10.1109/ECTI-CON64996.2025.11100421",""],
+["C",2024,1,"bio","S. Muhammad, J. J. Tiang, S. Bujang","RF Rectifier Design for Efficient WPT in Medical Implants: A Wideband Approach for White Space WiFi and LTE Applications","IEEE APACE 2024, Langkawi, pp. 347–350",D+"10.1109/APACE62360.2024.10877306",""],
+["C",2024,0,"net","A. B. Sulaiman, S. Muhammad, Z. B. A. Man, M. Z. B. Hamidun, M. F. B. Amiruddin, M. Roslee","50 GPON Network and Technical Exploration","IEEE APACE 2024, Langkawi, pp. 335–338",D+"10.1109/APACE62360.2024.10877328",""],
+["C",2024,0,"net","S. Bujang, M. Y. Alias, A. S. M. Marzuki, A. B. Salleh, S. Muhammad, M. H. M. Nor","Optimizing Wireless Coverage: The Impact of Signal Enhancers on Current and Future Wireless Communication Systems","IEEE APACE 2024, Langkawi, pp. 343–346",D+"10.1109/APACE62360.2024.10877332",""],
+["C",2024,0,"net","M. Z. F. B. M. Yusoff, M. Roslee, S. Muhammad","A Study on Latency in L-Band LEO Satellite Networks for IoT Applications","IEEE APACE 2024, Langkawi, pp. 370–372",D+"10.1109/APACE62360.2024.10876892",""],
+["C",2024,1,"rf","S. Muhammad, O. Abuajwa, S. Mitani, J. J. Tiang","A High-Efficiency Compact Rectifier Circuit Design for Harvesting RF Signals in Low-Powered Wireless Communication Systems","IEEE ISWTA 2024, Kuala Lumpur, pp. 23–28",D+"10.1109/ISWTA62130.2024.10651807",""],
+["C",2024,0,"ant","S. Babani et al., S. Muhammad","Deployment of Prosopis Africana Biomass Material as Conductive Thick Film for Electronic Applications","ICSDI 2024, Riyadh, Saudi Arabia","",""],
+["C",2021,1,"rf","S. Muhammad, J. J. Tiang, S. K. Wong","Design of a Broadband Long-Range RF-Rectifier for Harvesting Ambient Energy","DIFCON 2021, p. 114","https://www.researchgate.net/publication/373072161",""],
+["C",2021,1,"ant","S. Muhammad, J. J. Tiang, S. K. Wong","Design of Wideband Circular Slot Antenna for RF Energy Harvesting System","DIFCON 2021, p. 106","https://www.researchgate.net/publication/373072164",""],
+["C",2020,1,"rf","S. Muhammad, J. J. Tiang, S. K. Wong","Design of a Dual-Port Multi-Band Rectifier Circuit","8th CIETR 2020, Bangkok, pp. 1–8","http://www.gjetr.org/vol5.1_3.html",""],
+["C",2020,1,"rf","S. Muhammad, J. J. Tiang, S. K. Wong, M. Roslee, K. H. The, A. Bin Abas","Practical Energy Harvesting for Wireless Power Communication Systems","RICEs-2020, MMU, pp. 22–24","http://vlib.mmu.edu.my/mmulib/wp-content/uploads/2021/12/Rices-2020-Extended-Astracts_compressed.pdf",""],
+["C",2020,0,"ant","A. Iqbal, J. J. Tiang, C. K. Lee, S. Muhammad","Wideband Half Mode Substrate Integrated Waveguide (HMSIW) Bandpass Filter","ECTI-CON 2020, pp. 710–712",D+"10.1109/ECTI-CON49241.2020.9158241",""],
+["C",2018,0,"net","S. M. Yusuf, Y. Ibrahim, M. O. Momoh, S. Muhammad","Development of a Wearable Air Conditioner Control System","1st Int. Conf. on Education and Development, pp. 189–193","http://library.academiainformationtechnology.org/files/proceedings/30.pdf",""],
+["C",2018,0,"net","A. T. Salawudeen, E. O. Haruna, H. Salawu, S. M. Yusuf, S. Muhammad","Error Correction Algorithm for SRAM Based FPGA","ICGET 2018, pp. 86–91","",""],
+["C",2018,0,"net","A. S. Yaro, S. Muhammad, I. Yau","Development of an Improved Altitude Estimation Technique for a Minimum Configuration Multilateration System","NCEC2018, pp. 116–120","https://etend.abu.edu.ng/publications/doc/23.pdf",""],
+["C",2018,1,"ant","S. Muhammad, A. S. Yaro, I. Yau, S. M. Yusuf","Design of an L-Shape Slanted Dual-Band Microstrip Patch Antenna for LTE Wireless Application","NCEC2018, pp. 143–146","https://etend.abu.edu.ng/publications/doc/29.pdf",""]
+];
+let jn=0,cn=0;
+pubs.forEach(p=>{p.id=p[0]==="J"?"J"+(++jn):"C"+(++cn)});
+
+const courses=[["Advanced network traffic analysis with Wireshark and AI-assisted processing","Golden Tusks · Aug 2025"],["Intermediate Python for non-programmers","LinkedIn Learning · Mar 2024"],["Machine learning and AI foundations: clustering and association","LinkedIn Learning · Feb 2024"],["Route to Professional Engineer","UTM · Jun 2022"],["5G technology: state of the art","UTM · May 2022"],["Artificial intelligence in business","Telkom University and MMU · Sep 2020"]];
+const langs=[["Hausa",100,"Native"],["English",80,"Fluent"],["Arabic",40,"Basic"],["Malay",30,"Basic"]];
+const links=[["Google Scholar","https://scholar.google.com/citations?user=mGNtKqEAAAAJ&hl=en"],["ORCID","https://orcid.org/0000-0001-6202-7872"],["Scopus","https://www.scopus.com/authid/detail.uri?authorId=57219247048"],["Web of Science","https://www.webofscience.com/wos/author/record/ABD-6423-2021"],["ResearchGate","https://www.researchgate.net/profile/Surajo-Muhammad"],["LinkedIn","https://www.linkedin.com/in/surajo-muhammad-ph-d-73178776/"],["Academia.edu","https://mmu-my.academia.edu/SurajoMuhammad"]];
+
+/* static renders */
+$("q1n").textContent=pubs.filter(p=>p[8]==="Q1").length;
+$("exp").innerHTML=areas.map(a=>`<div class="card"><h3>${a[0]}</h3><p>${a[1]}</p><ul>${a[2].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+$("tools").innerHTML=tools.map(t=>`<span>${esc(t)}</span>`).join("");
+$("tl").innerHTML=jobs.map(j=>`<li class="${j.now?"now":""}"><div class="when">${j.w}</div><h3>${j.t}</h3><div class="org">${esc(j.o)}</div>${j.p?`<div class="proj">${j.p.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>`:`<ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}</li>`).join("");
+$("courses").innerHTML=courses.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join("");
+$("lang").innerHTML=langs.map(l=>`<div><span>${l[0]}</span><i style="--w:${l[1]}%" title="${l[2]}"></i></div>`).join("");
+$("links").innerHTML=links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join("");
+
+/* year bars */
+const years=[];for(let y=2017;y<=2027;y++)years.push(y);
+const per=years.map(y=>({y,j:pubs.filter(p=>p[1]===y&&p[0]==="J").length,c:pubs.filter(p=>p[1]===y&&p[0]==="C").length}));
+const mx=Math.max(...per.map(o=>o.j+o.c));
+$("bars").innerHTML=per.map(o=>`<div title="${o.y}: ${o.j} journal, ${o.c} conference"><em>${o.j+o.c||""}</em>${o.c?`<i class="c" style="height:${o.c/mx*120}px"></i>`:""}${o.j?`<i style="height:${o.j/mx*120}px;border-radius:${o.c?0:"4px 4px 0 0"}"></i>`:""}<small>${"'"+String(o.y).slice(2)}</small></div>`).join("");
+
+/* lens */
+const setLens=k=>{
+  if(!lenses[k])k="academia";
+  const L=lenses[k];
+  $("sum").innerHTML=L.sum;
+  $("hl").innerHTML=L.hl.map(h=>`<div class="card"><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join("");
+  const ag=$("lensag");
+  if(lenses[k]){
+    const items=$("agtpl").innerHTML;
+    ag.innerHTML=`<h3 class="agh" style="margin-top:28px">Where this research is heading over the next five years</h3><div class="agcards">${items}</div>`;
+    ag.hidden=false;
+  }else{ag.hidden=true;ag.innerHTML=""}
+  document.querySelectorAll(".lens button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===k));
+};
+document.querySelectorAll(".lens button").forEach(b=>b.addEventListener("click",()=>{setLens(b.dataset.l);history.replaceState(null,"","#"+b.dataset.l)}));
+const fromHash=()=>{const h=location.hash.slice(1);if(lenses[h]){setLens(h);$("profile").scrollIntoView()}};
+addEventListener("hashchange",fromHash);
+setLens(lenses[location.hash.slice(1)]?location.hash.slice(1):"academia");
+if(lenses[location.hash.slice(1)])requestAnimationFrame(()=>$("profile").scrollIntoView());
+
+/* publication explorer */
+let topic="";
+$("chips").innerHTML=`<button id="t-all" data-t="" aria-pressed="true">All topics</button>`+Object.entries(topics).map(([k,v])=>`<button id="t-${k}" data-t="${k}" aria-pressed="false">${v} (${pubs.filter(p=>p[3]===k).length})</button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;topic=b.dataset.t;$("chips").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+const bold=a=>esc(a).replace(/S\. Muhammad/,"<b>S. Muhammad</b>");
+let shown=pubs;
+const draw=()=>{
+  const q=$("q").value.trim().toLowerCase(),ty=$("ty").value,ft=$("ft").value;
+  shown=pubs.filter(p=>(!ty||p[0]===ty)&&(!topic||p[3]===topic)&&(!ft||(ft==="1"?p[2]:p[8]==="Q1"))&&(!q||(p[4]+" "+p[5]+" "+p[6]+" "+p[1]).toLowerCase().includes(q)));
+  $("count").textContent=`Showing ${shown.length} of ${pubs.length}`;
+  $("list").innerHTML=shown.map(p=>{
+    const b=p[8]?`<span class="b ${p[8]==="Q1"?"q1":/Accepted|Presented/.test(p[8])?"st":""}">${esc(p[8])}</span>`:"";
+    const l=p[7]?`<a href="${esc(p[7])}">${p[7].includes("doi.org")?"DOI":"Link"}</a>`:"";
+    return `<li><span class="id">${p.id}</span><div><div class="t">${esc(p[5])}</div><div class="a">${bold(p[4])}</div><div class="v">${esc(p[6])}, ${p[1]}${b}${l}</div></div></li>`}).join("")||`<li><span></span><div>No publications match. Try another word or topic.</div></li>`;
+};
+["q","ty","ft"].forEach(i=>$(i).addEventListener("input",draw));
+draw();
+addEventListener("claude:export",e=>e.detail.setRows("#list",pubs.map(p=>({"No.":p.id,Title:p[5],Authors:p[4],Venue:p[6],Year:String(p[1]),Topic:topics[p[3]],Index:p[8],Link:p[7]}))));
+
+/* statement tabs */
+const tabs=[...document.querySelectorAll(".sttabs button")];
+const showTab=(id,focus)=>{
+  tabs.forEach(b=>{const on=b.dataset.p===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$(b.dataset.p).hidden=!on;if(on&&focus)b.focus()});
+};
+tabs.forEach((b,i)=>{
+  b.addEventListener("click",()=>{showTab(b.dataset.p);history.replaceState(null,"","#"+b.dataset.p)});
+  b.addEventListener("keydown",e=>{
+    if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+    e.preventDefault();
+    const n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];
+    showTab(n.dataset.p,true);history.replaceState(null,"","#"+n.dataset.p);
+  });
+});
+const tabHash=()=>{const h=location.hash.slice(1);if(h==="research-statement"||h==="teaching-statement"){showTab(h);$("statements").scrollIntoView()}};
+addEventListener("hashchange",tabHash);
+tabHash();
+
+/* copy email */
+$("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText("smdgw2002@gmail.com");$("copied").textContent="Email copied."}
+  catch(e){$("copied").textContent="Copy isn't available here. Select the address above instead."}
+});
+}
+</script>
+</body>
+</html>
