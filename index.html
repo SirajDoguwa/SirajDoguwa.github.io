@@ -144,6 +144,21 @@ nav .scroll a:hover{background:#0e3848;color:#fff}
 .list2 b{display:block}
 .list2 span{font-size:15px;color:var(--soft)}
 .lang{display:grid;gap:10px;margin-top:8px}
+/* supervision and teaching */
+.sup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;margin:0 0 clamp(32px,4vw,52px);padding:0}
+.sup li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.sup .who{font:600 17px/1.25 "Space Grotesk",Inter,sans-serif}
+.sup .ttl{font-size:15px;color:var(--soft);font-style:italic}
+.sup .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+.pill.on{background:var(--hot);border-color:var(--hot);color:#fff}
+.pill.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ttab{width:100%;border-collapse:collapse;font-size:15px}
+.ttab caption{text-align:left;font:600 19px "Space Grotesk",Inter,sans-serif;padding-bottom:10px}
+.ttab th,.ttab td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ttab th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.ttab td:first-child{white-space:nowrap;font-weight:600}
+.ttab td:last-child{color:var(--soft)}
 .lang div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
 .lang i{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .lang i::after{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}
@@ -183,7 +198,7 @@ footer{background:var(--deep);color:#7fa6b5;font-size:14px;border-top:1px solid 
 @media(max-width:900px){
   .hero .wrap,.pitch,.pubtop,.two{grid-template-columns:minmax(0,1fr)}
   .figs{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cards{grid-template-columns:minmax(0,1fr)}
+  .cards,.sup{grid-template-columns:minmax(0,1fr)}
   nav b{display:none}
   nav .scroll{margin-left:0}
 }
@@ -205,7 +220,7 @@ footer{background:var(--deep);color:#7fa6b5;font-size:14px;border-top:1px solid 
   <div class="wrap">
     <b>Surajo Muhammad, Ph.D.</b>
     <div class="scroll">
-      <a href="#profile">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#research-statement" aria-label="Research statement" title="Research statement">Research</a><a href="#teaching-statement" aria-label="Teaching statement" title="Teaching statement">Teaching</a><a href="#publications">Publications</a><a href="#funding">Funding</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <a href="#profile">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#research-statement" aria-label="Research statement" title="Research statement">Research</a><a href="#teaching-statement" aria-label="Teaching statement" title="Teaching statement">Teaching</a><a href="#publications">Publications</a><a href="#funding">Funding</a><a href="#supervision">Supervision</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -273,7 +288,7 @@ footer{background:var(--deep);color:#7fa6b5;font-size:14px;border-top:1px solid 
   <div class="wrap">
     <div class="bio">
       <h2>About me</h2>
-      <p>I am a wireless communications engineer and researcher at TM R&amp;D, Telekom Malaysia's research and development arm, where I work on quantum-secure networks, Wi-Fi sensing and the backend systems behind operator networks. I hold a Ph.D. in Engineering from Multimedia University, Malaysia, where my research on multiband RF energy harvesting won a silver medal in 2021. I also hold an M.Eng. from Universiti Teknologi Malaysia and a B.Eng. from Bayero University Kano. Before joining TM R&amp;D, I lectured for six years at Ahmadu Bello University, Nigeria, and was a postdoctoral fellow at MMU's Centre for Wireless Technology. I have published 32 journal and 26 conference papers, and I now co-supervise a Ph.D. student working on wireless power for medical implants.</p>
+      <p>I am a wireless communications engineer and researcher at TM R&amp;D, Telekom Malaysia's research and development arm, where I work on quantum-secure networks, Wi-Fi sensing and the backend systems behind operator networks. I hold a Ph.D. in Engineering from Multimedia University, Malaysia, where my research on multiband RF energy harvesting won a silver medal in 2021. I also hold an M.Eng. from Universiti Teknologi Malaysia and a B.Eng. from Bayero University Kano. Before joining TM R&amp;D, I lectured for six years at Ahmadu Bello University, Nigeria, and was a postdoctoral fellow at MMU's Centre for Wireless Technology. I have published 32 journal and 26 conference papers, and I supervise or co-supervise postgraduate students at Ahmadu Bello University and MMU, including four Ph.D. students in progress.</p>
       <p class="biolinks">Read my <a href="#research-statement">research statement</a> and <a href="#teaching-statement">teaching statement</a>.</p>
     </div>
     <h2>What I bring to your team</h2>
@@ -409,8 +424,8 @@ footer{background:var(--deep);color:#7fa6b5;font-size:14px;border-top:1px solid 
     <div>
       <h2>Teaching and service</h2>
       <ul class="list2">
-        <li><b>Ph.D. co-supervisor, Multimedia University (2025–present)</b><span>Usman Yau: wireless power transfer for biomedical implants. The work has produced papers in Scientific Reports and IEEE journals. <span class="biolinks" style="display:inline"><a href="#research-statement">Read my research statement</a>.</span></span></li>
-        <li><b>Lecturer I, Ahmadu Bello University (2017–2023)</b><span>Lectures, tutorials and labs; supervised postgraduate and final-year projects.</span></li>
+        <li><b>Postgraduate supervision (2018–present)</b><span>Four Ph.D. and one M.Sc. students in progress at Ahmadu Bello University and Multimedia University; M.Sc. students graduated in 2023, 2025 and 2026. <span class="biolinks" style="display:inline"><a href="#supervision">See all students and courses</a>.</span></span></li>
+        <li><b>Lecturer I, Ahmadu Bello University (2017–2023)</b><span>Lectures, tutorials and labs on 17 undergraduate and postgraduate courses, from EM fields and antennas to digital communications; supervised postgraduate and final-year projects.</span></li>
         <li><b>Reviewer</b><span>IEEE Access (2022–present), Telecommunication Systems, Int. J. Circuit Theory and Applications, ISNCC 2023, IJETI, Nigerian Journal of Engineering, NCEC2018.</span></li>
         <li><b>Teaching approach</b><span>Active, project-based learning: encourage participation, build excitement for learning, and lay a solid foundation for further study. <span class="biolinks" style="display:inline"><a href="#teaching-statement">Read my teaching statement</a>.</span></span></li>
         <li><b>Memberships</b><span>IEEE Member since 2019 (96442194) · COREN Registered Engineer since 2017 (R. 40,816)</span></li>
@@ -419,7 +434,60 @@ footer{background:var(--deep);color:#7fa6b5;font-size:14px;border-top:1px solid 
   </div>
 </section>
 
-<section id="education" class="band alt">
+<section id="supervision" class="band alt">
+  <div class="wrap">
+    <h2>Supervision and teaching</h2>
+    <p class="lede">Postgraduate students I supervise or co-supervise in the Department of Electronics and Telecommunications Engineering at Ahmadu Bello University, Zaria, and at Multimedia University, Malaysia, and the courses I have taught at Ahmadu Bello University.</p>
+    <h3 style="margin-bottom:14px">Postgraduate supervision</h3>
+    <ul class="sup">
+        <li><span class="who">Auwalu Aminu Abubakar</span><span class="ttl">Non-Invasive Method for Detecting Tumors at an Early Stage Using Large Grids of Antenna Arrays</span><span>Ph.D. · Ahmadu Bello University, Zaria</span><span class="meta"><span class="pill on">In progress · 2025–present</span><span class="pill">Co-supervisor</span></span></li>
+        <li><span class="who">Balogun Adebola Kazeem</span><span class="ttl">Development of a Skin Embedded Patch Antenna for 5G 28 GHz mmWave Applications</span><span>Ph.D. Telecommunications Engineering · Ahmadu Bello University, Zaria</span><span class="meta"><span class="pill on">In progress</span><span class="pill">Co-supervisor</span></span></li>
+        <li><span class="who">Aliyu Muhammad Isa</span><span class="ttl">Nano-Enabled Reconfigurable Frequency Selective Surface for 6G Beam Steering</span><span>Ph.D. Telecommunications Engineering · Ahmadu Bello University, Zaria</span><span class="meta"><span class="pill on">In progress</span><span class="pill">Co-supervisor</span></span></li>
+        <li><span class="who">Omole Joshua Oluwadamilare</span><span class="ttl">Design of a Smart Antenna for 6G Applications using Machine Learning</span><span>M.Sc. Telecommunications Engineering · Ahmadu Bello University, Zaria</span><span class="meta"><span class="pill on">In progress · 2026–present</span><span class="pill">Supervisor</span></span></li>
+        <li><span class="who">Akawu Joshua Aaron</span><span class="ttl">Use of Artificial Intelligence/Smart Sensor in Detecting Contraband in our Borders</span><span>M.Sc. Telecommunications Engineering · Ahmadu Bello University, Zaria</span><span class="meta"><span class="pill">May 2024 – April 2026</span><span class="pill">Co-supervisor</span></span></li>
+        <li><span class="who">Agbonze Bright</span><span class="ttl">Development of an Improved Energy Efficient Resource Allocation Algorithm for Non-Orthogonal Multiple Access Assisted Beyond 5G HetNets using Signal Overhead Aware Algorithm</span><span>M.Sc. Telecommunications Engineering · Ahmadu Bello University, Zaria</span><span class="meta"><span class="pill done">Graduated · 2024–2026</span><span class="pill">Co-supervisor</span></span></li>
+        <li><span class="who">Abdulmumin Idris</span><span class="ttl">Development of a Complementary Split Ring Resonator Based Wideband Microstrip Patch for Sub-6 GHz Application</span><span>M.Sc. Electronics Engineering · Ahmadu Bello University, Zaria</span><span class="meta"><span class="pill done">Graduated 2025</span><span class="pill">Co-supervisor</span></span></li>
+        <li><span class="who">Abubakar Ibrahim</span><span class="ttl">Development of a Multiband Millimeter Wave Antenna Using Galinstan Metal Alloy for 5G Application</span><span>M.Sc. Telecommunications Engineering · Ahmadu Bello University, Zaria</span><span class="meta"><span class="pill done">Completed 2023</span><span class="pill">Co-supervisor</span></span></li>
+        <li><span class="who">Usman Yau</span><span class="ttl">Wireless Power Transfer (WPT) System for Biomedical Implants</span><span>Ph.D. · Multimedia University, Malaysia. Work published in <i>Scientific Reports</i> and IEEE journals.</span><span class="meta"><span class="pill on">In progress · 2025–present</span><span class="pill">Co-supervisor</span></span></li>
+    </ul>
+    <h3 style="margin-bottom:6px">Courses taught</h3>
+    <p class="note" style="margin:0 0 18px">Department of Electronics and Telecommunications Engineering, Ahmadu Bello University, Zaria.</p>
+    <div class="two">
+      <div class="scroll"><table class="ttab">
+        <caption>Undergraduate</caption>
+        <thead><tr><th scope="col">Code</th><th scope="col">Course</th><th scope="col">Sessions</th></tr></thead>
+        <tbody>
+          <tr><td>EEEN 303</td><td>EM Fields and Waves</td><td>2017/2018</td></tr>
+          <tr><td>CMEN 502</td><td>Radio Communication</td><td>2017/2018</td></tr>
+          <tr><td>CMEN 516</td><td>Communication Power Systems</td><td>2017/2018</td></tr>
+          <tr><td>CMEN 312</td><td>Communication Power Systems</td><td>2017/2018</td></tr>
+          <tr><td>CMEN 597</td><td>Final Year Project</td><td>2017/2018</td></tr>
+          <tr><td>ETEN 501 / CMEN 501</td><td>Integrated Circuits and Systems Design</td><td>2021/2022, 2023/2024</td></tr>
+          <tr><td>ETEN 505</td><td>Digital Communications</td><td>2021/2022, 2022/2023</td></tr>
+          <tr><td>ETEN 504</td><td>Telecommunications Networks II</td><td>2021/2022</td></tr>
+          <tr><td>ETEN 506</td><td>Optical Fibre Communication</td><td>2021/2022</td></tr>
+          <tr><td>ETEN 514</td><td>Teletraffic Engineering</td><td>2023/2024</td></tr>
+        </tbody>
+      </table></div>
+      <div class="scroll"><table class="ttab">
+        <caption>Postgraduate</caption>
+        <thead><tr><th scope="col">Code</th><th scope="col">Course</th><th scope="col">Sessions</th></tr></thead>
+        <tbody>
+          <tr><td>CMEN 720</td><td>Communication Power Systems</td><td>2017/2018</td></tr>
+          <tr><td>CMEN 799</td><td>Research Project</td><td>2017/2018</td></tr>
+          <tr><td>CMEN 837</td><td>Antenna Theory and EMC</td><td>2021/2022 to date</td></tr>
+          <tr><td>CMEN 839</td><td>Advanced Electromagnetics</td><td>2021/2022 – 2023/2024</td></tr>
+          <tr><td>CMEN 737</td><td>Digital Switching Systems</td><td>2021/2022</td></tr>
+          <tr><td>CMEN 872</td><td>Nano-Electronic Devices</td><td>2021/2022 to date</td></tr>
+          <tr><td>CMEN 802</td><td>Research Methodology and Project Management</td><td>2022/2023</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="biolinks" style="margin-top:24px">How I teach and supervise: read my <a href="#teaching-statement">teaching statement</a>.</p>
+  </div>
+</section>
+
+<section id="education" class="band">
   <div class="wrap two">
     <div>
       <h2>Education</h2>
@@ -484,8 +552,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const lenses={
-  "academia":{sum:"A wireless communications researcher with <b>58 publications</b> (10 in Q1 journals), six years of lecturing at Ahmadu Bello University, a postdoc at MMU's Centre for Wireless Technology, and a Ph.D. student currently co-supervised. My research spans RF energy harvesting, biomedical wireless power and antennas, and now quantum-safe networks.",
-    hl:[["Teaching and supervision","Lecturer I at ABU Zaria (2017–2023). Supervised postgraduate and final-year projects. Co-supervising a Ph.D. at MMU since 2025."],["Publication record","32 journal papers in Scientific Reports, IEEE Access, IEEE IoT Journal, IEEE J-RFID and AEU. h-index 14 on Google Scholar."],["Funding and service","USD 55.2K from NCC and Telekom Malaysia. Reviewer for IEEE Access and other journals. IEEE member, COREN registered engineer."]]},
+  "academia":{sum:"A wireless communications researcher with <b>58 publications</b> (10 in Q1 journals), six years of lecturing at Ahmadu Bello University, a postdoc at MMU's Centre for Wireless Technology, and four Ph.D. students currently supervised or co-supervised. My research spans RF energy harvesting, biomedical wireless power and antennas, and now quantum-safe networks.",
+    hl:[["Teaching and supervision","Lecturer I at ABU Zaria (2017–2023). Taught 17 undergraduate and postgraduate courses. Supervising or co-supervising five postgraduate students at ABU and MMU, with three M.Sc. graduates."],["Publication record","32 journal papers in Scientific Reports, IEEE Access, IEEE IoT Journal, IEEE J-RFID and AEU. h-index 14 on Google Scholar."],["Funding and service","USD 55.2K from NCC and Telekom Malaysia. Reviewer for IEEE Access and other journals. IEEE member, COREN registered engineer."]]},
   "research-lab":{sum:"An industrial researcher at <b>TM R&amp;D</b>, Malaysia's national telecom R&amp;D centre. I help run its quantum-secure networking programme (QKD, post-quantum migration and cryptographic asset discovery) and build Wi-Fi sensing and RIS platforms. Seven papers from this work were presented or accepted in 2026–2027.",
     hl:[["Quantum-secure networks","Roadmap for quantum-secure networking and QKD. Cross-border QKD fibre loss budget. Hybrid ML-KEM IPsec and TLS 1.3 testbeds. Q-CBOM post-quantum readiness platform."],["Wi-Fi sensing and 6G","Wi-Fi ISAC simulation framework (range, Doppler, angle). Distributed ESP32 RSSI and CSI measurement platform. Multi-pattern manager for reconfigurable intelligent surfaces."],["Reproducible research","Open, script-driven experiments with evidence at every layer, and documentation written for traceability and continuity across teams."]]},
   "telecom":{sum:"An engineer who connects RF hardware to operator software. At <b>Telekom Malaysia R&amp;D</b> I build FastAPI alarm services for power monitoring, deep packet inspection analytics for QoS tiers and value-added services, and connectivity studies for rural areas using LEO satellites and fixed wireless access.",
