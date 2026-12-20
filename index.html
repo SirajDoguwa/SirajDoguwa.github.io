@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surajo Muhammad, Ph.D.</title>
-<meta name="claude:search" content="A personal academic and professional portfolio website for a wireless communications researcher, with a role selector that tailors the summary for universities, research labs or telecom operators. Visitors can search and filter a full publication list by year, type and topic, read an experience timeline, research and teaching statements, a list of supervised students and courses taught, and copy contact details. Deep ink and ice-blue design with an illustrated antenna-to-rectifier hero, similar to an academic homepage or online CV.">
+<meta name="claude:search" content="A personal academic and professional portfolio website for a wireless communications researcher, with a role selector that tailors the summary for universities, research labs or telecom operators. Visitors can search and filter a full publication list by year, type and topic, read an experience timeline, research and teaching statements, a list of supervised students and courses taught, browse training certificates, and copy contact details. Deep ink and ice-blue design with an illustrated antenna-to-rectifier hero, similar to an academic homepage or online CV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -159,6 +159,14 @@ nav .scroll a:hover{background:#0e3848;color:#fff}
 .ttab th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
 .ttab td:first-child{white-space:nowrap;font-weight:600}
 .ttab td:last-child{color:var(--soft)}
+/* certificates */
+.certtop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:12px;list-style:none;margin:0 0 clamp(28px,4vw,44px);padding:0}
+.certtop li,.certall li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.certtop li{border-top:4px solid var(--hot)}
+.certtop b,.certall b{font-weight:600;line-height:1.3}
+.cmeta{font-size:14px;color:var(--soft)}
+.certtop a,.certall a{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--hotink);text-underline-offset:3px}
+.certall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;list-style:none;margin:0;padding:0}
 .lang div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
 .lang i{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .lang i::after{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}
@@ -220,7 +228,7 @@ footer{background:var(--deep);color:#7fa6b5;font-size:14px;border-top:1px solid 
   <div class="wrap">
     <b>Surajo Muhammad, Ph.D.</b>
     <div class="scroll">
-      <a href="#profile">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#research-statement" aria-label="Research statement" title="Research statement">Research</a><a href="#teaching-statement" aria-label="Teaching statement" title="Teaching statement">Teaching</a><a href="#publications">Publications</a><a href="#funding">Funding</a><a href="#supervision">Supervision</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <a href="#profile">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#research-statement" aria-label="Research statement" title="Research statement">Research</a><a href="#teaching-statement" aria-label="Teaching statement" title="Teaching statement">Teaching</a><a href="#publications">Publications</a><a href="#funding">Funding</a><a href="#supervision">Supervision</a><a href="#certificates">Certificates</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -486,7 +494,20 @@ footer{background:var(--deep);color:#7fa6b5;font-size:14px;border-top:1px solid 
   </div>
 </section>
 
-<section id="education" class="band">
+<section id="certificates" class="band">
+  <div class="wrap">
+    <h2>Training certificates</h2>
+    <p class="lede">41 LinkedIn Learning courses and learning paths completed since 2024, about 98 hours of study in network security, quantum-safe cryptography, networking, AI and programming. Each certificate opens as a PDF.</p>
+    <h3 style="margin-bottom:14px">Selected 10</h3>
+    <ul class="certtop" id="certtop"></ul>
+    <h3 style="margin-bottom:10px">All certificates</h3>
+    <div class="chips" id="cchips" role="group" aria-label="Certificate topic"></div>
+    <div class="count" id="ccount"></div>
+    <ul class="certall" id="certall"></ul>
+  </div>
+</section>
+
+<section id="education" class="band alt">
   <div class="wrap two">
     <div>
       <h2>Education</h2>
@@ -728,6 +749,23 @@ $("copy").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText("smdgw2002@gmail.com");$("copied").textContent="Email copied."}
   catch(e){$("copied").textContent="Copy isn't available here. Select the address above instead."}
 });
+}
+</script>
+<script>
+{
+const certs=[["Cloud Quantum Computing Essentials", "2026-10-07", "2 h 4 min", 0, "sec", 1, "cloud-quantum-computing-essentials.pdf"], ["CompTIA SecurityX (CAS-005) Cert Prep", "2026-09-11", "16 h 49 min", 0, "sec", 1, "comptia-securityx-cas005-cert-prep.pdf"], ["Model Context Protocol: Advanced Topics (Anthropic)", "2026-08-26", "57 min", 0, "ai", 1, "model-context-protocol-advanced-topics-by-anthropic.pdf"], ["One-Minute Habits for Better Memory", "2026-07-27", "52 min", 0, "teach", 0, "oneminute-habits-for-better-memory.pdf"], ["Quantum Cryptography (Pearson)", "2026-07-27", "2 h 4 min", 0, "sec", 1, "quantum-cryptography-by-pearson.pdf"], ["Take Notes That Actually Help You Remember", "2026-07-27", "14 min", 0, "teach", 0, "take-notes-that-actually-help-you-remember.pdf"], ["Communicating to Drive People to Take Action", "2026-06-28", "38 min", 0, "teach", 0, "communicating-to-drive-people-to-take-action.pdf"], ["Get Hired and Excel in Your Career with Walmart's Chief People Officer", "2026-06-28", "30 min", 0, "pro", 0, "get-hired-and-excel-in-your-career-with-walmarts-chief-people-officer.pdf"], ["Train Your Brain to Unwind Stress and Anxiety Habits", "2026-06-28", "1 h 5 min", 0, "pro", 0, "train-your-brain-to-unwind-stress-and-anxiety-habits.pdf"], ["Node.js Essential Training", "2026-04-27", "1 h 19 min", 0, "code", 0, "node-js-essential-training.pdf"], ["Introduction to Django", "2026-03-11", "4 h 34 min", 0, "code", 0, "introduction-to-django.pdf"], ["Advanced Algorithmic Thinking with Python", "2026-02-27", "1 h 8 min", 0, "code", 0, "advanced-algorithmic-thinking-with-python.pdf"], ["Python Recursion", "2026-02-27", "2 h 10 min", 0, "code", 0, "python-recursion.pdf"], ["Django Essential Training", "2026-01-26", "2 h 39 min", 0, "code", 0, "django-essential-training.pdf"], ["Learning Data Analytics: 1 Foundations", "2025-10-23", "3 h 29 min", 0, "ai", 0, "learning-data-analytics-1-foundations.pdf"], ["Learning JavaScript Debugging", "2025-09-06", "2 h 47 min", 0, "code", 0, "learning-javascript-debugging.pdf"], ["ESLint: Checking for Syntax and Logic Errors", "2025-09-04", "38 min", 0, "code", 0, "eslint-checking-for-syntax-and-logic-errors.pdf"], ["Advanced TypeScript Concepts", "2025-08-14", "1 h 54 min", 0, "code", 0, "advanced-typescript-concepts.pdf"], ["Learning TypeScript", "2025-07-19", "1 h 11 min", 0, "code", 0, "learning-typescript.pdf"], ["TypeScript Essential Training", "2025-07-17", "2 h 18 min", 0, "code", 0, "typescript-essential-training.pdf"], ["Marketing Analytics: Decoding the Conversion Funnel for Revenue Growth", "2025-05-26", "1 h 35 min", 0, "pro", 0, "marketing-analytics-decoding-the-conversion-funnel-for-revenue-growth.pdf"], ["Marketing Analytics in Action: Drive Growth and Communication with Data Insights", "2025-05-11", "28 min", 0, "pro", 0, "marketing-analytics-in-action-drive-growth-and-communication-with-data-insights.pdf"], ["Networking Foundations: Networking Basics", "2024-12-30", "1 h 49 min", 0, "net", 0, "networking-foundations-networking-basics.pdf"], ["Wireshark: Network Traffic Analysis", "2024-12-01", "9 h 29 min", 1, "sec", 1, "wireshark-network-traffic-analysis.pdf"], ["Wireshark: Malware and Forensics", "2024-11-30", "2 h 12 min", 0, "sec", 1, "wireshark-malware-and-forensics.pdf"], ["Advance Your Python in Excel Skills", "2024-10-03", "7 h 12 min", 1, "code", 0, "advance-your-python-in-excel-skills.pdf"], ["Certified Entry-Level Python Programmer (PCEP-30-02) Cert Prep", "2024-10-01", "3 h 56 min", 0, "code", 1, "certified-entrylevel-python-programmer-pcep3002-cert-prep.pdf"], ["How to Research and Write Using Generative AI Tools", "2024-09-30", "1 h 15 min", 0, "ai", 0, "how-to-research-and-write-using-generative-ai-tools.pdf"], ["Python Essential Training", "2024-08-30", "4 h 22 min", 0, "code", 0, "python-essential-training.pdf"], ["Cloud Networking: Concepts, Solutions and Services", "2024-08-14", "1 h 8 min", 0, "net", 1, "cloud-networking-concepts-solutions-and-services.pdf"], ["Sustainability Foundations: Core Concepts", "2024-07-22", "", 0, "pro", 0, "sustainability-foundations-core-concepts.pdf"], ["Agile: It's Not Just for Software", "2024-06-26", "38 min", 0, "pro", 0, "agile-its-not-just-for-software.pdf"], ["Agile Foundations", "2024-06-05", "", 0, "pro", 0, "agile-foundations.pdf"], ["Micro-Presentations: Saying More in Less Time", "2024-04-08", "57 min", 0, "teach", 0, "micropresentations-saying-more-in-less-time.pdf"], ["Cisco Certified Support Technician (CCST) Networking Cert Prep 1: Network Fundamentals", "2024-04-03", "1 h 37 min", 0, "net", 1, "cisco-certified-support-technician-ccst-networking-cert-prep-1-network-fundamentals.pdf"], ["Designing Learning Experiences in the Metaverse", "2024-04-02", "53 min", 0, "teach", 0, "designing-learning-experiences-in-the-metaverse.pdf"], ["Python Practice: Operations", "2024-04-02", "17 min", 0, "code", 0, "python-practice-operations.pdf"], ["Finding Your Time Management Style", "2024-03-13", "1 h 14 min", 0, "pro", 0, "finding-your-time-management-style.pdf"], ["Designing a Presentation", "2024-03-11", "56 min", 0, "teach", 0, "designing-a-presentation.pdf"], ["Intermediate Python for Non-Programmers", "2024-03-06", "5 h 7 min", 0, "code", 0, "intermediate-python-for-nonprogrammers.pdf"], ["Machine Learning and AI Foundations: Clustering and Association", "2024-02-29", "3 h 33 min", 0, "ai", 1, "machine-learning-and-ai-foundations-clustering-and-association.pdf"]];
+const ctop={sec:"Security and quantum",net:"Networking",ai:"AI and data",code:"Programming",teach:"Teaching and communication",pro:"Professional skills"};
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{month:"short",year:"numeric"});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const item=c=>`<li><b>${esc(c[0])}</b><span class="cmeta">${fmt(c[1])}${c[2]?" · "+esc(c[2]):""}${c[3]?" · learning path":""} · ${ctop[c[4]]}</span><a href="files/linkedin/${c[6]}" target="_blank" rel="noopener">View certificate (PDF)</a></li>`;
+document.getElementById("certtop").innerHTML=certs.filter(c=>c[5]).map(item).join("");
+const chips=document.getElementById("cchips"),all=document.getElementById("certall"),cnt=document.getElementById("ccount");
+let cur="";
+const draw=()=>{const l=certs.filter(c=>!cur||c[4]===cur);all.innerHTML=l.map(item).join("");cnt.textContent=l.length+" of "+certs.length+" certificates";chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===cur))};
+chips.innerHTML=`<button type="button" data-t="">All</button>`+Object.entries(ctop).map(([k,v])=>`<button type="button" data-t="${k}">${v} (${certs.filter(c=>c[4]===k).length})</button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.t;draw()}});
+draw();
+addEventListener("claude:export",e=>e.detail.setRows("#certall",certs.map(c=>({Certificate:c[0],Completed:c[1],Length:c[2],Topic:ctop[c[4]],PDF:"files/linkedin/"+c[6]}))));
 }
 </script>
 </body>
